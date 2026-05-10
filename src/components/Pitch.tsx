@@ -57,30 +57,44 @@ export default function Pitch() {
           >
             <defs>
               <pattern id="ps" x="0" y="0" width="420" height="54" patternUnits="userSpaceOnUse">
-                <rect width="420" height="27" fill="#285922"/>
-                <rect y="27" width="420" height="27" fill="#2b5f25"/>
+                <rect width="420" height="27" fill="#4a5e35"/>
+                <rect y="27" width="420" height="27" fill="#526640"/>
               </pattern>
+              <filter id="grain">
+                <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+                <feColorMatrix type="saturate" values="0"/>
+                <feBlend in="SourceGraphic" mode="multiply" result="blend"/>
+                <feComposite in="blend" in2="SourceGraphic" operator="in"/>
+              </filter>
+              <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+                <stop offset="0%" stopColor="transparent"/>
+                <stop offset="100%" stopColor="rgba(0,0,0,0.28)"/>
+              </radialGradient>
             </defs>
             <rect width="420" height="645" rx="8" fill="url(#ps)"/>
-            <g stroke="rgba(255,255,255,.48)" strokeWidth="1.6" fill="none">
+            {/* grain overlay */}
+            <rect width="420" height="645" rx="8" fill="rgba(80,60,20,0.07)" filter="url(#grain)"/>
+            {/* vignette */}
+            <rect width="420" height="645" rx="8" fill="url(#vignette)"/>
+            <g stroke="rgba(240,230,200,.32)" strokeWidth="1.5" fill="none">
               <rect x="18" y="18" width="384" height="609" rx="1"/>
               <line x1="18" y1="322.5" x2="402" y2="322.5"/>
               <circle cx="210" cy="322.5" r="54"/>
-              <circle cx="210" cy="322.5" r="2.5" fill="rgba(255,255,255,.48)" stroke="none"/>
+              <circle cx="210" cy="322.5" r="2.5" fill="rgba(240,230,200,.32)" stroke="none"/>
               <rect x="88" y="18" width="244" height="87"/>
               <rect x="143" y="18" width="134" height="28"/>
-              <circle cx="210" cy="82" r="2" fill="rgba(255,255,255,.48)" stroke="none"/>
+              <circle cx="210" cy="82" r="2" fill="rgba(240,230,200,.32)" stroke="none"/>
               <path d="M153 105 A54 54 0 0 0 267 105"/>
               <rect x="88" y="540" width="244" height="87"/>
               <rect x="143" y="599" width="134" height="28"/>
-              <circle cx="210" cy="563" r="2" fill="rgba(255,255,255,.48)" stroke="none"/>
+              <circle cx="210" cy="563" r="2" fill="rgba(240,230,200,.32)" stroke="none"/>
               <path d="M153 540 A54 54 0 0 1 267 540"/>
-              <rect x="170" y="10" width="80" height="9" strokeOpacity=".35"/>
-              <rect x="170" y="626" width="80" height="9" strokeOpacity=".35"/>
-              <path d="M18 32 A14 14 0 0 0 32 18" strokeOpacity=".35"/>
-              <path d="M388 18 A14 14 0 0 0 402 32" strokeOpacity=".35"/>
-              <path d="M18 613 A14 14 0 0 1 32 627" strokeOpacity=".35"/>
-              <path d="M402 613 A14 14 0 0 0 388 627" strokeOpacity=".35"/>
+              <rect x="170" y="10" width="80" height="9" strokeOpacity=".22"/>
+              <rect x="170" y="626" width="80" height="9" strokeOpacity=".22"/>
+              <path d="M18 32 A14 14 0 0 0 32 18" strokeOpacity=".22"/>
+              <path d="M388 18 A14 14 0 0 0 402 32" strokeOpacity=".22"/>
+              <path d="M18 613 A14 14 0 0 1 32 627" strokeOpacity=".22"/>
+              <path d="M402 613 A14 14 0 0 0 388 627" strokeOpacity=".22"/>
             </g>
           </svg>
 

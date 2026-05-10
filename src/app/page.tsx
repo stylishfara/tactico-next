@@ -15,15 +15,13 @@ export default function Home() {
 
   return (
     <div className="flex flex-col h-full overflow-hidden">
+      <Header />
       <div className="flex-1 relative overflow-hidden">
         {/* Pitch always rendered underneath */}
         <div className="absolute inset-0 flex flex-col">
           <Pitch />
           <Bench />
         </div>
-
-        {/* Floating header pill */}
-        <Header />
 
         {/* Formation overlay */}
         {activeTab === 'formation' && (

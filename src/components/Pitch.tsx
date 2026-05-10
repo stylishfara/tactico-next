@@ -47,7 +47,7 @@ export default function Pitch() {
       <div className="flex-1 flex items-center justify-center p-2 overflow-hidden min-h-0">
         <div
           className="relative h-full"
-          style={{ aspectRatio: '0.65', maxHeight: 'calc(100dvh - 48px - 130px - 68px)' }}
+          style={{ aspectRatio: '0.65', maxHeight: 'calc(100dvh - 130px - 68px)' }}
         >
           {/* Pitch SVG */}
           <svg

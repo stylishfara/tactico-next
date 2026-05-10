@@ -129,40 +129,40 @@ export default function Header() {
   }
 
   return (
-    <header className="flex items-center justify-between px-3 h-12 bg-white border-b border-black/[.07] flex-shrink-0 z-30 relative">
-      <div className="text-[16px] font-[800] tracking-tight whitespace-nowrap">
+    <header className="absolute top-3 left-3 right-3 z-30 flex items-center justify-between px-3 h-11 bg-black/50 backdrop-blur-md rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,.35)] border border-white/[.08]">
+      <div className="text-[15px] font-[800] tracking-tight whitespace-nowrap text-white">
         Tac<em className="not-italic text-[#10b981]">tico</em>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5">
         <select
           value={team}
           onChange={e => setTeam(e.target.value)}
-          className="bg-[#f5f5f5] text-[#262626] border border-black/[.11] rounded-lg px-[10px] pr-7 h-9 text-[12px] font-medium cursor-pointer appearance-none min-w-0 flex-1 focus:outline-none focus:border-[#10b981]"
+          className="bg-white/10 text-white border border-white/20 rounded-lg px-2.5 pr-6 h-8 text-[11px] font-medium cursor-pointer appearance-none min-w-0 focus:outline-none focus:border-[#10b981]"
           style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`,
+            backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.6)' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`,
             backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'right 8px center',
+            backgroundPosition: 'right 7px center',
           }}
         >
           {teamNames.map(name => (
-            <option key={name} value={name}>{name}</option>
+            <option key={name} value={name} className="bg-[#1a1a1a] text-white">{name}</option>
           ))}
         </select>
 
         <button
           onClick={resetAll}
           title="Reset"
-          className="flex items-center justify-center w-9 h-9 bg-[#f5f5f5] text-[#737373] border border-black/[.11] rounded-lg hover:bg-[#e5e5e5] hover:text-[#262626] transition-colors"
+          className="flex items-center justify-center w-8 h-8 bg-white/10 text-white/60 border border-white/15 rounded-lg hover:bg-white/20 hover:text-white transition-colors"
         >
-          <RotateCcw size={14} />
+          <RotateCcw size={13} />
         </button>
 
         <button
           onClick={exportSnapshot}
           title="Export"
-          className="flex items-center justify-center w-9 h-9 bg-[#10b981] text-white rounded-lg hover:bg-[#059669] transition-colors"
+          className="flex items-center justify-center w-8 h-8 bg-[#10b981] text-white rounded-lg hover:bg-[#059669] transition-colors shadow-[0_2px_8px_rgba(16,185,129,.4)]"
         >
-          <Download size={14} />
+          <Download size={13} />
         </button>
       </div>
     </header>
